@@ -1,7 +1,7 @@
  Event Bus模式 — 也被称为Message Bus或者发布者/订阅者(publisher/subscriber)模式 — 可以让两个组件相互通信，但是他们之间并不相互知晓。
 
 和需要注册各个事件的监听器相比，一个组件现在只用在Event Bus上注册一次即可：
-`EventBus.getDefault().register(this);`
+`bus.register(this);`
 
 上面的注册告诉Event Bus我们现在希望接收各个事件的更新。 然后Bus检测该类中每个带有@Subscribe注解的函数，当相关的事件发生的时候就调用这些带有注解的函数。
 上面示例中的位置监听功能，不用实现位置监听接口和里面的函数了，只需要提供一个带有@Subscribe注解的函数即可：
